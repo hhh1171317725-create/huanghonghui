@@ -1,0 +1,6 @@
+.tip {
+  padding: 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+}

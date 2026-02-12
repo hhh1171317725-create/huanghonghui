@@ -1,0 +1,34 @@
+<view class="page-wrap">
+  <view class="container list-page" wx:if="{{!showVideo}}">
+    <view class="header">
+      <text class="title">{{title}}</text>
+      <text class="subtitle">选择集数</text>
+    </view>
+    <view class="ep-list" wx:if="{{episodes.length > 0}}">
+      <view
+        class="ep-item"
+        wx:for="{{episodes}}"
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="selectEpisode"
+      >{{item.name}}</view>
+    </view>
+    <view class="ep-empty" wx:else>
+      <text>暂无集数</text>
+    </view>
+  </view>
+
+  <view class="video-wrap" wx:if="{{showVideo}}">
+    <video
+      class="video"
+      src="{{currentUrl}}"
+      controls
+      show-center-play-btn
+      enable-progress-gesture
+      binderror="onVideoError"
+    />
+    <view class="video-actions">
+      <button class="btn-back" bindtap="backToList">返回集数列表</button>
+    </view>
+  </view>
+</view>

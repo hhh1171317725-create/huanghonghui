@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/play/play",
+    "pages/webview/webview"
+  ],
+  "window": {
+    "navigationBarTitleText": "看动漫",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  }
+}

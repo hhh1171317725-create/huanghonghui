@@ -1,0 +1,32 @@
+<view class="box">
+  <view class="header">
+    <text class="title">看动漫</text>
+    <text class="subtitle">点击进入选择集数播放</text>
+  </view>
+
+  <view class="search-wrap">
+    <input class="search-input" placeholder="搜索番剧名称" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+    <button class="search-btn" bindtap="onSearchConfirm">在线搜索</button>
+  </view>
+
+  <view class="list" wx:if="{{showList.length > 0}}">
+    <view class="card" wx:for="{{showList}}" wx:key="id" data-original-index="{{item.originalIndex}}" bindtap="goDetail">
+      <view class="cover" wx:if="{{!item.cover}}">
+        <text class="cover-txt">番剧</text>
+      </view>
+      <image wx:else class="cover img" src="{{item.cover}}" mode="aspectFill" />
+      <view class="info">
+        <text class="name">{{item.title}}</text>
+        <text class="ep">共 {{item.episodes.length}} 集</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-txt" wx:if="{{list.length === 0}}">暂无动漫</text>
+    <text class="empty-txt" wx:elif="{{searchKeyword}}">未找到「{{searchKeyword}}」</text>
+    <text class="empty-txt" wx:else>暂无动漫</text>
+    <text class="empty-desc" wx:if="{{list.length === 0}}">在 utils/video-list.js 中配置视频链接</text>
+  </view>
+</view>

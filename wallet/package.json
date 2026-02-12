@@ -1,0 +1,13 @@
+{
+  "name": "wallet-browser-fetch",
+  "version": "1.0.0",
+  "description": "Browser context fetch for wallet adv list",
+  "private": true,
+  "scripts": {
+    "fetch": "node wallet_adv_fetch_browser.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

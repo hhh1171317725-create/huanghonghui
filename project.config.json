@@ -1,0 +1,17 @@
+{
+  "description": "徒步小程序 - 请用微信开发者工具打开此目录或 miniprogram-hiking",
+  "miniprogramRoot": "miniprogram-hiking/",
+  "packOptions": { "ignore": [], "include": [] },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.19.4",
+  "appid": "touristappid",
+  "projectname": "徒步去",
+  "condition": {}
+}

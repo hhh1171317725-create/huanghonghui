@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>按钮</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e8eaf0 0%, #f5f6fa 50%, #eef0f5 100%);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .btn {
+      padding: 18px 48px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      background: linear-gradient(135deg, #fff 0%, #f0f2f5 100%);
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: #b8bcc4;
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn-download {
+      display: inline-block;
+      padding: 18px 48px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border: none;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(5, 150, 105, 0.5);
+      color: #fff;
+    }
+    /* 弹窗遮罩 */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal.show {
+      display: flex;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #f0f0f0;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #666;
+      z-index: 1;
+    }
+    .modal-close:hover {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .modal-content video {
+      display: block;
+      max-width: 100%;
+      max-height: calc(90vh - 48px);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="btn-wrap">
+    <button class="btn" type="button" id="playBtn">点击</button>
+    <a href="doc.php" class="btn-download">📥 文件下载</a>
+  </div>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <button class="modal-close" type="button" id="closeBtn" aria-label="关闭">&times;</button>
+      <video id="popupVideo" controls src="98dd107d6361c7030449fad22c65a6a0.mp4"></video>
+    </div>
+  </div>
+
+  <script>
+    var playBtn = document.getElementById('playBtn');
+    var modal = document.getElementById('videoModal');
+    var video = document.getElementById('popupVideo');
+    var closeBtn = document.getElementById('closeBtn');
+
+    playBtn.addEventListener('click', function () {
+      modal.classList.add('show');
+      video.play();
+    });
+
+    function closeModal() {
+      modal.classList.remove('show');
+      video.pause();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
